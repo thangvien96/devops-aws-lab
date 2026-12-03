@@ -5,5 +5,5 @@ package_update: true
 packages:
   - git
 runcmd:
-  - git clone https://github.com/<username>/devops-aws-lab.git /opt/devops-aws-lab
+  - git clone https://github.com/thangvien96/devops-aws-lab.git /opt/devops-aws-lab
   - bash /opt/devops-aws-lab/bootstrap/setup.sh
