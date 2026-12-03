@@ -1,0 +1,22 @@
+[Unit]
+Description=My Spring Boot App
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=appuser
+Group=appuser
+WorkingDirectory=/opt/myapp
+EnvironmentFile=/etc/myapp/app.env
+ExecStart=/usr/bin/java $JAVA_OPTS -jar /opt/myapp/app.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

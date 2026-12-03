@@ -1,0 +1,16 @@
+# Build output: jar đi lên GitHub Release, không commit vào Git
+*.jar
+app/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Secret: không bao giờ commit
+.env
+app.env
+*.pem
+*.key
+id_ed25519
+id_rsa

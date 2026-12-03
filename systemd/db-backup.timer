@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup mydb lúc 2h sáng mỗi ngày
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

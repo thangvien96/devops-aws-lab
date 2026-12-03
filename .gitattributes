@@ -1,0 +1,4 @@
+# Luôn lưu file văn bản với xuống dòng kiểu Linux (LF),
+# kể cả khi bạn sửa trên Windows. Tránh lỗi "/bin/bash^M: bad interpreter".
+* text=auto eol=lf
+*.jar binary

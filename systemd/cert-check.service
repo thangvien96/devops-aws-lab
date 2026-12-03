@@ -1,0 +1,7 @@
+[Unit]
+Description=Cảnh báo chứng chỉ myapp.local sắp hết hạn
+After=nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/cert-check.sh myapp.local 127.0.0.1 30

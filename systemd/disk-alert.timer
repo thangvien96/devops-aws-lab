@@ -1,0 +1,9 @@
+[Unit]
+Description=Kiểm tra ổ đĩa mỗi 15 phút
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=15min
+
+[Install]
+WantedBy=timers.target

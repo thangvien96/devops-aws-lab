@@ -1,0 +1,9 @@
+#cloud-config
+# Dán toàn bộ file này vào EC2 → Advanced details → User data.
+# Thay <username> bằng tên GitHub của bạn. Repo phải để public.
+package_update: true
+packages:
+  - git
+runcmd:
+  - git clone https://github.com/<username>/devops-aws-lab.git /opt/devops-aws-lab
+  - bash /opt/devops-aws-lab/bootstrap/setup.sh

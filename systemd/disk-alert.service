@@ -1,0 +1,6 @@
+[Unit]
+Description=Cảnh báo ổ đĩa / vượt 80%
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/disk-alert.sh 80 /
