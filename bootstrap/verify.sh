@@ -6,6 +6,17 @@ set -uo pipefail          # không dùng -e: muốn chạy hết mọi bài ki�
 DOMAIN="${DOMAIN:-myapp.local}"
 PASS=0; FAIL=0
 
+[[ -f /etc/devops-lab.env ]] && source /etc/devops-lab.env
+
+t_role()      { aws sts get-caller-identity --query Arn --output text | grep -q 'assumed-role/lab-ec2-role/'; }
+t_ssm_agent() { snap services amazon-ssm-agent | grep -q ' active'; }
+t_s3_backup() {
+  local f
+  f=$(ls -t /var/backups/postgres/mydb_*.sql.gz 2>/dev/null | head -1)
+  [[ -n $f && -n ${S3_BUCKET:-} ]] && aws s3 ls "s3://${S3_BUCKET}/postgres/$(basename "$f")"
+}
+
+
 check() {
   local desc="$1"; shift
   if "$@" >/dev/null 2>&1; then
@@ -69,6 +80,10 @@ check "/actuator/env bị chặn 403"             t_act_403
 
 echo "== Vận hành =="
 check "Backup chạy được và file nén hợp lệ"   t_backup
+check "EC2 đang mang role lab-ec2-role"       t_role
+check "SSM Agent đang chạy"                    t_ssm_agent
+check "Bản backup mới nhất đã có trên S3"     t_s3_backup
+
 
 echo
 echo "Kết quả: ${PASS} đạt, ${FAIL} chưa đạt"

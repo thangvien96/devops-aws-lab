@@ -4,6 +4,12 @@
 package_update: true
 packages:
   - git
+write_files:
+  - path: /etc/devops-lab.env
+    permissions: '0644'
+    content: |
+      S3_BUCKET=<BUCKET>
+      AWS_REGION=ap-southeast-2
 runcmd:
   - git clone https://github.com/thangvien96/devops-aws-lab.git /opt/devops-aws-lab
   - bash /opt/devops-aws-lab/bootstrap/setup.sh

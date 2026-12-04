@@ -157,9 +157,22 @@ start_app() {
   systemctl enable --now myapp
 }
 
+install_awscli() {
+  if command -v aws >/dev/null; then return 0; fi
+  log "Cài AWS CLI v2"
+  apt-get install -y unzip
+  local tmp
+  tmp=$(mktemp -d)
+  curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip" -o "$tmp/awscliv2.zip"
+  unzip -q "$tmp/awscliv2.zip" -d "$tmp"
+  "$tmp/aws/install" --update
+  rm -rf "$tmp"
+}
+
+
 main() {
   cd /tmp
-  setup_base; setup_users; setup_postgres; setup_secrets; install_app
+  setup_base; install_awscli; setup_users; setup_postgres; setup_secrets; install_app
   install_ops; setup_tls; setup_nginx; setup_firewall; setup_ssh; start_app
   log "✅ Hoàn tất"
 }
